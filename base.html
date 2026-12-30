@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Records</title>
+  <link rel="stylesheet" href="{% static 'records/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>Student Records</h2>
+    <div class="nav-links">
+      {% with page=request.resolver_match.url_name %}
+      <a href="{% url 'home' %}" {% if page == 'home' %}class="active"{% endif %}>Home</a>
+      <a href="{% url 'students' %}" {% if page == 'students' or page == 'edit_student' %}class="active"{% endif %}>Students</a>
+      <a href="{% url 'add_student' %}" {% if page == 'add_student' %}class="active"{% endif %}>Add Student</a>
+      <a href="{% url 'courses' %}" {% if page == 'courses' %}class="active"{% endif %}>Courses</a>
+      <a href="{% url 'contact' %}" {% if page == 'contact' %}class="active"{% endif %}>Contact</a>
+      {% endwith %}
+    </div>
+  </nav>
+  <main><div class="container">
+    {% for message in messages %}<p class="msg">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </div></main>
+  <footer>© 2026 Student Records Website</footer>
+</body>
+</html>

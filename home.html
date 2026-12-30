@@ -1,0 +1,9 @@
+{% extends "records/base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to Student Records</h1>
+  <p>Manage student information and explore the courses offered by our institution.</p>
+  <a href="{% url 'students' %}" class="button">View Students</a>
+  <a href="{% url 'add_student' %}" class="button">Add Student</a>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "records/base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form class="form-card" method="post">
+  {% csrf_token %}{{ form.non_field_errors }}
+  {% for field in form %}
+    <label {% if field.name != 'courses' %}for="{{ field.id_for_label }}"{% endif %}>{{ field.label }}</label>
+    <div {% if field.name == 'courses' %}class="checks"{% endif %}>{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <button class="button">Save student</button>
+</form>
+{% endblock %}

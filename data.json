@@ -1,0 +1,47 @@
+{
+  "students": [
+    {
+      "id": 2,
+      "name": "giridaran k",
+      "age": 19,
+      "courses": [
+        "java"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Abi",
+      "age": 20,
+      "courses": [
+        "tamil"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Arun",
+      "age": 19,
+      "courses": []
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "name": "Python",
+      "students": []
+    },
+    {
+      "id": 2,
+      "name": "java",
+      "students": [
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tamil",
+      "students": [
+        3
+      ]
+    }
+  ]
+}

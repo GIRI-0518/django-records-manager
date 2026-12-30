@@ -1,0 +1,21 @@
+{% extends "records/base.html" %}
+{% block content %}
+<h1>Our Courses</h1>
+<div class="cards">
+  {% for c in courses %}
+  <div class="card">
+    <h3>{{ c.name }}</h3>
+    <p>{{ c.description }}</p>
+    <p>Students: {{ c.students.all|join:", "|default:"none yet" }}</p>
+  </div>
+  {% endfor %}
+</div>
+<form class="form-card" method="post">
+  {% csrf_token %}{{ form.non_field_errors }}
+  {% for field in form %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    <div>{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <button class="button">Add course</button>
+</form>
+{% endblock %}
